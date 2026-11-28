@@ -4,6 +4,8 @@ import com.koushal.user.dto.LoginRequestDto;
 import com.koushal.user.dto.LoginResponseDto;
 import com.koushal.user.dto.UserRegistrationRequestDto;
 import com.koushal.user.dto.UserResponseDto;
+import com.koushal.user.entity.User;
+import com.koushal.user.repository.UserRepository;
 import com.koushal.user.service.UserService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -12,6 +14,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -54,6 +57,12 @@ public class UserController {
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<String> adminAccess() {
         return ResponseEntity.ok("Welcome, Admin! You have access.");
+    }
+
+    @GetMapping
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<List<UserResponseDto>> getAllUsers() {
+        return ResponseEntity.ok(userService.getAllUsers());
     }
 }
 
