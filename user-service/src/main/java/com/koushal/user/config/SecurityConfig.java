@@ -43,7 +43,14 @@ public class SecurityConfig {
                         auth.requestMatchers(
                                 HttpMethod.POST, "/api/users/register",
                                 "/api/users/login"
-                        ).permitAll() .anyRequest() .authenticated()
+                        ).permitAll()
+                        // Allow Swagger UI and OpenAPI documentation
+                        .requestMatchers(
+                                "/swagger-ui/**",
+                                "/swagger-ui.html",
+                                "/v3/api-docs/**"
+                        ).permitAll()
+                        .anyRequest().authenticated()
                 );
         http.addFilterBefore(
                 jwtAuthenticationFilter,
