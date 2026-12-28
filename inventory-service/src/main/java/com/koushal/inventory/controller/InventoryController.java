@@ -47,6 +47,13 @@ public class InventoryController {
         );
     }
 
+    @GetMapping("/product/{productId}")
+    public ResponseEntity<InventoryResponseDto> getInventoryByProductId(
+            @PathVariable Long productId) {
+        return ResponseEntity.ok(
+                inventoryService.getInventoryByProductId(productId));
+    }
+
     @PutMapping("/{id}")
     public ResponseEntity<InventoryResponseDto> updateInventory(
             @PathVariable Long id,

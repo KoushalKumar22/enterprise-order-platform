@@ -21,4 +21,6 @@ public interface InventoryService {
     boolean isProductAvailable(Long productId, Integer quantity);
 
     void deleteInventory(Long id);
+
+    InventoryResponseDto getInventoryByProductId(Long productId);
 }

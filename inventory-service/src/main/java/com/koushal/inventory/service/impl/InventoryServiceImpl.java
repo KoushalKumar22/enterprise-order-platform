@@ -138,4 +138,14 @@ public class InventoryServiceImpl implements InventoryService {
 
         inventoryRepository.delete(inventory);
     }
+
+    @Override
+    public InventoryResponseDto getInventoryByProductId(Long productId) {
+
+        Inventory inventory = inventoryRepository.findByProductId(productId)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Inventory not found for product ID: " + productId));
+
+        return modelMapper.map(inventory, InventoryResponseDto.class);
+    }
 }
