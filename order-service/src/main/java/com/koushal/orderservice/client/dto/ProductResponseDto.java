@@ -1,4 +1,4 @@
-package com.koushal.orderservice.dto;
+package com.koushal.orderservice.client.dto;
 
 import java.math.BigDecimal;
 

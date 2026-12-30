@@ -1,6 +1,6 @@
 package com.koushal.orderservice.client;
 
-import com.koushal.orderservice.dto.ProductResponseDto;
+import com.koushal.orderservice.client.dto.ProductResponseDto;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
