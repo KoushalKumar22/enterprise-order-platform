@@ -11,12 +11,13 @@ public class CatalogClient {
     private final RestClient restClient;
 
     public CatalogClient(RestClient.Builder builder,
-                         @Value("{services.catalog.base-url}")String baseUrl) {
+                         @Value("${services.catalog.base-url}")String baseUrl) {
 
         this.restClient = builder.baseUrl(baseUrl).build();
     }
 
     public ProductResponseDto getProductById(Long productId) {
+
         return restClient.get()
                 .uri("/api/products/{id}", productId)
                 .retrieve()
